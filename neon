@@ -1,0 +1,298 @@
+import React from "react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Sparkles, Scissors, Images, NotebookPen, MessageCircle, Store, Gift, Phone, MapPin, ArrowRight, Star, Play } from "lucide-react";
+
+// Single-file React site that *reimagines* neonbimbo.com with a modern UI.
+// Notes:
+// - Uses Tailwind utility classes and shadcn/ui primitives.
+// - Sections: Hero, Trust, Services, Portfolio, Blog, Shop, FAQ, Booking, Contact, Footer.
+// - Animations via Framer Motion; clean neon-accent theme; fully responsive.
+// - Replace placeholder copy and images with your own.
+// - This is a front-end template; wire to your CMS/booking later.
+
+const features = [
+  { icon: <Scissors className="w-5 h-5" />, title: "Cuts & Styling", desc: "Precision cuts, blowouts, and editorial styling." },
+  { icon: <Sparkles className="w-5 h-5" />, title: "Creative Colour", desc: "Lived-in blondes, vivid neons, and colour corrections." },
+  { icon: <Gift className="w-5 h-5" />, title: "eGift Cards", desc: "Instant digital gift cards that never expire." },
+];
+
+const faqs = [
+  { q: "How do I book?", a: "Use the booking form below or link a scheduling tool. You'll get instant confirmation by email." },
+  { q: "What products do you use?", a: "Premium salon-grade lines only—swap in your real brands here and add care notes." },
+  { q: "Cancellation policy?", a: "Friendly but firm: 24–48hr notice recommended. Edit this copy to your policy." },
+];
+
+const posts = [
+  { title: "Blonde care essentials", excerpt: "Keep brass at bay and your tone on point.", date: "Aug 1", tag: "Hair Tips" },
+  { title: "Day in the life of a stylist", excerpt: "Behind the chair, playlist loud, scissors sharper.", date: "Mar 4", tag: "Diary" },
+];
+
+const work = Array.from({ length: 8 }).map((_, i) => ({
+  id: i + 1,
+  title: `Colour Glow #${i + 1}`,
+  src: `https://picsum.photos/seed/neon-${i}/800/1000`,
+}));
+
+const services = [
+  { name: "Cut & Finish", price: "from $95", desc: "Tailored cut + blowout." },
+  { name: "Creative Colour", price: "POA", desc: "Vivid, pastel, or bespoke blend." },
+  { name: "Extensions", price: "Consult", desc: "Length & volume solutions." },
+  { name: "Colour Correction", price: "Consult", desc: "Fix banding/uneven tones." },
+];
+
+export default function NeonBimboModern() {
+  const bookRef = useRef(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const scrollToBook = () => bookRef.current?.scrollIntoView({ behavior: "smooth" });
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setTimeout(() => setSubmitting(false), 1000);
+  };
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-fuchsia-500 selection:text-white">
+      {/* Glow background */}
+      <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full blur-3xl opacity-25 bg-gradient-to-tr from-fuchsia-500 via-rose-500 to-cyan-400" />
+        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full blur-3xl opacity-20 bg-gradient-to-tr from-cyan-400 via-violet-500 to-fuchsia-500" />
+      </div>
+
+      {/* Nav */}
+      <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-zinc-900/40 border-b border-white/10">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <a href="#" className="font-semibold tracking-wider text-xl">NEON<span className="text-fuchsia-400">•</span>BIMBO</a>
+          <nav className="hidden md:flex gap-6 text-sm">
+            <a href="#services" className="hover:text-fuchsia-300">Services</a>
+            <a href="#work" className="hover:text-fuchsia-300">Work</a>
+            <a href="#blog" className="hover:text-fuchsia-300">Blog</a>
+            <a href="#shop" className="hover:text-fuchsia-300">Shop</a>
+            <a href="#faq" className="hover:text-fuchsia-300">FAQ</a>
+            <a href="#contact" className="hover:text-fuchsia-300">Contact</a>
+          </nav>
+          <Button onClick={scrollToBook} className="rounded-2xl">Book Now</Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 pb-10 md:pt-24">
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+              Hair that hits like <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-violet-400 to-cyan-400">neon</span>.
+            </motion.h1>
+            <p className="mt-4 text-zinc-300 max-w-prose">A boutique salon experience specialising in creative colour, precision cuts, and unapologetically modern looks. Book a consult or dive straight into your glow-up.</p>
+            <div className="mt-6 flex gap-3">
+              <Button size="lg" onClick={scrollToBook} className="rounded-2xl">Book a Consult</Button>
+              <a href="#work" className="inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm border-white/20 hover:bg-white/5"><Play className="w-4 h-4"/> See Work</a>
+            </div>
+            <div className="mt-8 flex items-center gap-1 text-amber-300">
+              {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+              <span className="ml-2 text-zinc-300">"Artistically on point every time" — Client review</span>
+            </div>
+          </div>
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="relative">
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1080&auto=format&fit=crop" alt="Salon model with vivid colour" className="h-full w-full object-cover"/>
+            </div>
+            <div className="absolute -bottom-6 -left-6 hidden md:block">
+              <Card className="backdrop-blur bg-white/5 border-white/10 min-w-[220px]">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm flex items-center gap-2"><Sparkles className="w-4 h-4"/> Creative Colour</CardTitle>
+                </CardHeader>
+                <CardContent className="text-xs text-zinc-300">Pastels, vivids, and bespoke blends—built around your skin tone and vibe.</CardContent>
+              </Card>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Bar */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {features.map((f, i) => (
+            <Card key={i} className="border-white/10 bg-white/5">
+              <CardContent className="p-4 flex items-start gap-3">
+                <div className="p-2 rounded-xl bg-white/10">{f.icon}</div>
+                <div>
+                  <p className="font-medium">{f.title}</p>
+                  <p className="text-sm text-zinc-300">{f.desc}</p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="mx-auto max-w-6xl px-4 pb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"><Scissors className="w-6 h-6"/> Services</h2>
+          <a href="#contact" className="text-sm hover:text-fuchsia-300">Ask a question →</a>
+        </div>
+        <div className="grid md:grid-cols-2 gap-4">
+          {services.map((s) => (
+            <Card key={s.name} className="border-white/10 bg-white/5">
+              <CardHeader className="pb-2"><CardTitle className="text-lg">{s.name}</CardTitle></CardHeader>
+              <CardContent className="flex items-center justify-between">
+                <p className="text-zinc-300 text-sm max-w-[60ch]">{s.desc}</p>
+                <span className="text-sm font-medium text-fuchsia-300">{s.price}</span>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section id="work" className="mx-auto max-w-6xl px-4 pb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"><Images className="w-6 h-6"/> Portfolio</h2>
+          <Button variant="outline" className="rounded-2xl">Follow on Instagram</Button>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {work.map((w) => (
+            <div key={w.id} className="group relative overflow-hidden rounded-2xl">
+              <img src={w.src} alt={w.title} className="aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-105"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"/>
+              <div className="absolute bottom-2 left-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity">{w.title}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Blog */}
+      <section id="blog" className="mx-auto max-w-6xl px-4 pb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"><NotebookPen className="w-6 h-6"/> Blog</h2>
+          <a href="#" className="text-sm hover:text-fuchsia-300">View all posts</a>
+        </div>
+        <div className="grid md:grid-cols-2 gap-4">
+          {posts.map((p, i) => (
+            <Card key={i} className="border-white/10 bg-white/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2"><span className="px-2 py-1 text-xs rounded-full bg-white/10">{p.tag}</span> {p.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-zinc-300">{p.excerpt}</p>
+                <p className="mt-3 text-xs text-zinc-400">{p.date}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Shop */}
+      <section id="shop" className="mx-auto max-w-6xl px-4 pb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2"><Store className="w-6 h-6"/> Shop</h2>
+          <a href="#" className="text-sm hover:text-fuchsia-300">View all</a>
+        </div>
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Card key={i} className="border-white/10 bg-white/5">
+              <CardContent className="p-4">
+                <div className="aspect-square rounded-xl overflow-hidden ring-1 ring-white/10">
+                  <img src={`https://picsum.photos/seed/product-${i}/800/800`} alt="Product" className="w-full h-full object-cover" />
+                </div>
+                <div className="mt-3 flex items-center justify-between">
+                  <p className="text-sm font-medium">Miracle Styling Powder</p>
+                  <p className="text-sm text-zinc-300">$29</p>
+                </div>
+                <Button className="w-full mt-3 rounded-2xl">Add to Cart</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-6xl px-4 pb-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6">FAQ</h2>
+        <div className="grid md:grid-cols-3 gap-4">
+          {faqs.map((f, i) => (
+            <Card key={i} className="border-white/10 bg-white/5">
+              <CardHeader className="pb-2"><CardTitle className="text-lg">{f.q}</CardTitle></CardHeader>
+              <CardContent className="text-sm text-zinc-300">{f.a}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Booking */}
+      <section ref={bookRef} id="book" className="mx-auto max-w-6xl px-4 pb-20">
+        <Card className="border-white/10 bg-white/5">
+          <CardHeader>
+            <CardTitle className="text-2xl md:text-3xl">Book an Appointment</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={onSubmit} className="grid md:grid-cols-3 gap-4">
+              <div className="md:col-span-1">
+                <label className="text-sm">Name</label>
+                <Input required placeholder="Your name" className="mt-1" />
+              </div>
+              <div className="md:col-span-1">
+                <label className="text-sm">Email</label>
+                <Input required type="email" placeholder="you@example.com" className="mt-1" />
+              </div>
+              <div className="md:col-span-1">
+                <label className="text-sm">Phone</label>
+                <Input placeholder="0455 555 555" className="mt-1" />
+              </div>
+              <div className="md:col-span-3">
+                <label className="text-sm">Service</label>
+                <Input placeholder="e.g., Creative colour consult" className="mt-1" />
+              </div>
+              <div className="md:col-span-3">
+                <label className="text-sm">Message</label>
+                <Textarea placeholder="Tell me about your hair goals…" className="mt-1" />
+              </div>
+              <div className="md:col-span-3 flex items-center justify-between">
+                <p className="text-xs text-zinc-400">By submitting, you agree to the salon's terms & cancellation policy.</p>
+                <Button disabled={submitting} type="submit" className="rounded-2xl inline-flex items-center gap-2">
+                  {submitting ? "Sending…" : "Request Booking"} <ArrowRight className="w-4 h-4"/>
+                </Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mx-auto max-w-6xl px-4 pb-24">
+        <div className="grid md:grid-cols-3 gap-4">
+          <Card className="border-white/10 bg-white/5 md:col-span-2">
+            <CardHeader className="pb-2"><CardTitle className="text-xl flex items-center gap-2"><MessageCircle className="w-5 h-5"/> Say hello</CardTitle></CardHeader>
+            <CardContent className="text-sm text-zinc-300">DMs open for inspiration pics and questions. Replace with your actual contact links.</CardContent>
+          </Card>
+          <Card className="border-white/10 bg-white/5">
+            <CardHeader className="pb-2"><CardTitle className="text-xl flex items-center gap-2"><MapPin className="w-5 h-5"/> Find the salon</CardTitle></CardHeader>
+            <CardContent className="text-sm text-zinc-300 flex flex-col gap-1">
+              <span>Shop 7 / 110 High St</span>
+              <span>Belmont VIC 3216</span>
+              <span className="flex items-center gap-2 mt-2"><Phone className="w-4 h-4"/> 03 9000 0000</span>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10">
+        <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-zinc-400 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} Neon Bimbo — Modern UI Demo</p>
+          <div className="flex gap-4">
+            <a href="#" className="hover:text-zinc-200">Privacy</a>
+            <a href="#" className="hover:text-zinc-200">Terms</a>
+            <a href="#" className="hover:text-zinc-200">Sitemap</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
